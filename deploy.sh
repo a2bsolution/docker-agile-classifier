@@ -8,10 +8,10 @@ echo "Logging into Azure Container Registry..."
 az acr login --name aicargomation
 
 echo "Pulling latest Docker images..."
-docker compose pull
+docker compose --env-file .env.dev pull
 
 echo "Restarting containers..."
-docker compose up -d
+docker compose --env-file .env.dev up -d
 
 echo "Deployment complete!"
 
